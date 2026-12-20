@@ -94,6 +94,22 @@ p{margin:0 0 1em}
 .facts dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
 .facts dd{margin:0;font-weight:600;font-size:15px;line-height:1.4}
 .ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hprice{display:flex;flex-wrap:wrap;align-items:stretch;margin:-10px 0 30px;border:1px solid rgba(22,190,207,.35);background:rgba(22,190,207,.06)}
+.hprice>div{padding:14px 20px;flex:1 1 auto}
+.hprice>div+div{border-left:1px solid rgba(22,190,207,.25)}
+.hprice small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--tq);margin-bottom:4px;font-weight:600}
+.hprice b{font-size:21px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.hprice b span{font-size:.62em;font-weight:700;margin-right:.2em}
+.hprice em{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:3px}.hprice .std small{color:var(--mute)}.hprice .std b{color:#D9DBE2;font-weight:700}
+.hprice a{flex:1 1 100%;display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#C9CCD5;text-decoration:none;border-top:1px solid rgba(22,190,207,.25)}
+.hprice a:hover{color:var(--tq)}
+@media(max-width:560px){.hprice>div{flex:1 1 50%;padding:12px 16px}.hprice b{font-size:19px}}
+.mprice{display:block;text-align:center;font-size:11.5px;letter-spacing:.06em;color:#C9CCD5;margin-bottom:8px}.mprice b{color:var(--tq)}
+@media(max-width:900px){.mcta{flex-direction:column}}
+.apprice{margin:26px 0 8px;border-left:3px solid var(--tq);padding:14px 18px;background:rgba(255,255,255,.04)}
+.apprice div{display:flex;justify-content:space-between;gap:16px;font-size:14px;padding:4px 0;color:#C9CCD5}
+.apprice b{color:#fff;font-weight:700;white-space:nowrap}
+.apprice p{margin:8px 0 0!important;font-size:12.5px!important;color:var(--mute)!important}
 .note{font-size:13px;color:var(--mute);margin-top:20px}
 .hero-img{position:relative;overflow:hidden}
 .hero-img .ph{position:absolute;margin:0;overflow:hidden}
@@ -526,6 +542,11 @@ legend{font-size:clamp(24px,2.6vw,32px);font-weight:700;margin-bottom:8px;paddin
       <div><dt>Location</dt><dd data-k="location">Cairo, Egypt</dd></div>
       <div><dt>Admission</dt><dd>By application</dd></div>
     </dl>
+    <div class="hprice rv" id="hprice">
+      <div class="eb"><small>Early Bird</small><b><span>EGP</span>17,900</b><em>until 30 Dec 2026</em></div>
+      <div class="std"><small>Standard</small><b><span>EGP</span>23,000</b><em>from 31 Dec 2026</em></div>
+      <a href="#investment">What’s included <i class="arr" aria-hidden="true"></i></a>
+    </div>
     <div class="ctas rv">
       <a href="#apply" class="btn btn-p" data-cta="hero">Apply to Join <i class="arr"></i></a>
       <a href="#experience" class="btn btn-g">Explore the Experience</a>
@@ -701,7 +722,7 @@ legend{font-size:clamp(24px,2.6vw,32px);font-weight:700;margin-bottom:8px;paddin
   </div>
 </footer>
 
-<div class="mcta" id="mcta"><a href="#apply" class="btn btn-p" data-cta="mobile-bar">Apply to Join</a></div>
+<div class="mcta" id="mcta"><span class="mprice" id="mprice">Early Bird <b>EGP 17,900</b> · until 30 Dec</span><a href="#apply" class="btn btn-p" data-cta="mobile-bar">Apply to Join</a></div>
 
 <!-- APPLY VIEW -->
 <div class="view" id="v-apply" role="dialog" aria-modal="true" aria-labelledby="ap-h">
@@ -712,6 +733,7 @@ legend{font-size:clamp(24px,2.6vw,32px);font-weight:700;margin-bottom:8px;paddin
       <h1 id="ap-h">Apply to Join The Growth Room</h1>
       <p>A few short questions about you and your business. Every application is reviewed personally, and seats are limited to a small group.</p>
       <p style="font-size:13.5px;color:var(--mute)">Takes about two minutes.</p>
+      <div class="apprice" id="apprice"><div class="eb"><span>Early Bird · until 30 Dec 2026</span><b>EGP 17,900</b></div><div><span>Standard · from 31 Dec 2026</span><b>EGP 23,000</b></div><p>Per participant. Payment is requested only after your application is accepted.</p></div>
       <ol class="prog" id="prog"><li>About You</li><li>Your Business</li></ol>
     </aside>
     <div>
@@ -869,7 +891,7 @@ $("#roles").innerHTML=ROLES.map(r=>`<li>${r[0]}</li>`).join("");
 $("#steps").innerHTML=STEPS.map(s=>`<li><div><b>${s[0]}</b><span>${s[1]}</span></div></li>`).join("");
 $("#areas").innerHTML=AREAS.map(a=>`<label class="chip"><input type="checkbox" name="areas" value="${a}"><span>${a}</span></label>`).join("");
 $("#yr").textContent=new Date().getFullYear();
-if(new Date()>new Date("2026-12-31T00:00:00+02:00")){const t=$("#ebTag");if(t)t.textContent="Early bird closed";const e=document.querySelector(".inv-card.eb");if(e)e.style.opacity=".55";$("#feeAmt").innerHTML='Participation fee: EGP 23,000 per participant. <a href="#investment">See investment details</a>';}
+if(new Date()>new Date("2026-12-31T00:00:00+02:00")){const t=$("#ebTag");if(t)t.textContent="Early bird closed";const e=document.querySelector(".inv-card.eb");if(e)e.style.opacity=".55";$$("#hprice .eb,#apprice .eb").forEach(x=>x.style.display="none");document.getElementById("mprice").textContent="Participation fee: EGP 23,000";$("#feeAmt").innerHTML='Participation fee: EGP 23,000 per participant. <a href="#investment">See investment details</a>';}
 
 function faqs(c){
  const venue=c.venue?`The experience will take place at ${esc(c.venue)}, Cairo.`:`The experience will take place in Cairo, Egypt. Full venue details will be shared with accepted participants once confirmed.`;
